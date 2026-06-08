@@ -1,17 +1,93 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import CarCard from '../components/CarCard.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { getCollection } from 'astro:content';
 
+const allAutos = await getCollection('autos');
+const autosDestacados = allAutos
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 6);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title="Inicio"
+  description="Automóviles Oyarzabal — Vehículos seleccionados en Paso de los Toros, Tacuarembó, Uruguay. Catálogo de autos usados, atención personalizada y financiación."
+>
+  <Hero
+    title="Encontrá tu próximo auto"
+    subtitle="Vehículos seleccionados, atención personalizada."
+    imageUrl="/hero-bg.jpg"
+    ctaLabel="Ver catálogo"
+    ctaHref="/catalogo"
+  />
+
+  <TrustStrip />
+
+  <section class="section featured-section">
+    <div class="container">
+      <p class="section-eyebrow">Lo más reciente</p>
+      <div class="featured-header">
+        <h2 class="section-title">Vehículos disponibles</h2>
+        <a href="/catalogo" class="btn btn-outline see-all-btn">
+          Ver todos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid-3 cars-grid">
+        {autosDestacados.map(auto => (
+          <CarCard
+            slug={auto.data.slug}
+            image={auto.data.images[0]}
+            year={auto.data.year}
+            brand={auto.data.brand}
+            model={auto.data.model}
+            price={auto.data.price}
+            currency={auto.data.currency}
+            km={auto.data.km}
+            fuel={auto.data.fuel}
+            transmission={auto.data.transmission}
+          />
+        ))}
+      </div>
+
+      <div class="see-all-mobile">
+        <a href="/catalogo" class="btn btn-primary">
+          Ver todos los vehículos →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <InstagramFeed handle="oyarzabalautomoviles" />
+
+  <ContactBlock />
+</Layout>
+
+<style>
+  .featured-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-8);
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .featured-header .section-title { margin-bottom: 0; }
+  .see-all-btn { font-size: var(--text-sm); }
+  .see-all-mobile {
+    display: none;
+    text-align: center;
+    margin-top: var(--space-8);
+  }
+  @media (max-width: 640px) {
+    .see-all-btn { display: none; }
+    .see-all-mobile { display: block; }
+  }
+</style>

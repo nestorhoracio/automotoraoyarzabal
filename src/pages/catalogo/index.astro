@@ -1,0 +1,393 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CarCard from '../../components/CarCard.astro';
+import { getCollection } from 'astro:content';
+
+const allAutos = await getCollection('autos');
+const autos = allAutos.sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+);
+
+const marcas = [...new Set(autos.map(a => a.data.brand))].sort();
+const tipos = [...new Set(autos.map(a => a.data.type))].sort();
+
+const autosJson = JSON.stringify(autos.map(a => ({
+  slug: a.data.slug,
+  image: a.data.images[0],
+  year: a.data.year,
+  brand: a.data.brand,
+  model: a.data.model,
+  price: a.data.price,
+  currency: a.data.currency,
+  km: a.data.km,
+  fuel: a.data.fuel,
+  transmission: a.data.transmission,
+  type: a.data.type,
+})));
+---
+
+<Layout
+  title="Catálogo de vehículos"
+  description={`Catálogo de ${autos.length} vehículos disponibles en Automóviles Oyarzabal. Filtrá por marca, tipo, precio y más.`}
+>
+  <div class="catalogo-page">
+    <!-- Header de sección -->
+    <div class="catalogo-hero">
+      <div class="container">
+        <p class="section-eyebrow">Disponibles ahora</p>
+        <h1 class="catalogo-title">Vehículos disponibles</h1>
+        <p class="catalogo-count" id="stock-count">{autos.length} autos en stock</p>
+      </div>
+    </div>
+
+    <div class="container catalogo-layout">
+      <!-- Filtros -->
+      <aside class="filter-sidebar" id="filter-sidebar">
+        <div class="filter-header">
+          <h2 class="filter-title">Filtrar</h2>
+          <button class="filter-clear" id="filter-clear-btn">Limpiar filtros</button>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Marca</label>
+          <div class="filter-chips" id="filter-brand">
+            {marcas.map(m => (
+              <button class="filter-chip" data-filter="brand" data-value={m}>{m}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Tipo</label>
+          <div class="filter-chips" id="filter-type">
+            {tipos.map(t => (
+              <button class="filter-chip" data-filter="type" data-value={t}>{t}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Combustible</label>
+          <div class="filter-chips" id="filter-fuel">
+            {['Nafta', 'Diesel', 'Híbrido', 'Eléctrico'].map(f => (
+              <button class="filter-chip" data-filter="fuel" data-value={f}>{f}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Precio máximo (USD)</label>
+          <input
+            type="range"
+            id="filter-price"
+            min="0"
+            max="60000"
+            step="1000"
+            value="60000"
+            class="price-range"
+          />
+          <div class="price-range-labels">
+            <span>USD 0</span>
+            <span id="price-max-label">USD 60.000+</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Grilla de autos -->
+      <div class="catalogo-content">
+        <!-- Mobile filter toggle -->
+        <div class="mobile-filter-bar">
+          <button class="btn btn-outline mobile-filter-btn" id="mobile-filter-toggle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/>
+            </svg>
+            Filtros
+          </button>
+          <span class="active-filters-count" id="active-filters-count" hidden>0 filtros activos</span>
+        </div>
+
+        <div class="grid-3" id="cars-grid">
+          {autos.map(auto => (
+            <div class="car-item" data-brand={auto.data.brand} data-type={auto.data.type} data-fuel={auto.data.fuel} data-price={auto.data.price}>
+              <CarCard
+                slug={auto.data.slug}
+                image={auto.data.images[0]}
+                year={auto.data.year}
+                brand={auto.data.brand}
+                model={auto.data.model}
+                price={auto.data.price}
+                currency={auto.data.currency}
+                km={auto.data.km}
+                fuel={auto.data.fuel}
+                transmission={auto.data.transmission}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div class="no-results" id="no-results" hidden>
+          <p>No hay vehículos que coincidan con los filtros seleccionados.</p>
+          <button class="btn btn-primary" id="no-results-clear">Limpiar filtros</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .catalogo-hero {
+    background: var(--color-bg-dark);
+    padding: var(--space-16) 0 var(--space-12);
+  }
+  .catalogo-title {
+    color: #fff;
+    margin-bottom: var(--space-2);
+  }
+  .catalogo-count {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: rgba(255,255,255,0.6);
+  }
+
+  .catalogo-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: var(--space-8);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-16);
+    align-items: start;
+  }
+
+  /* Sidebar de filtros */
+  .filter-sidebar {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    position: sticky;
+    top: 90px;
+  }
+
+  .filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+  }
+  .filter-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+  .filter-clear {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    color: var(--color-brand-red);
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .filter-group {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .filter-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .filter-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter-chip {
+    padding: 5px 12px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .filter-chip:hover {
+    border-color: var(--color-brand-red);
+    color: var(--color-brand-red);
+  }
+  .filter-chip.active {
+    background: var(--color-brand-red);
+    border-color: var(--color-brand-red);
+    color: #fff;
+  }
+
+  .price-range {
+    width: 100%;
+    accent-color: var(--color-brand-red);
+    margin-bottom: var(--space-2);
+  }
+  .price-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* Mobile filter bar */
+  .mobile-filter-bar {
+    display: none;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .mobile-filter-btn { font-size: var(--text-sm); }
+  .active-filters-count {
+    font-size: var(--text-xs);
+    color: var(--color-brand-red);
+    font-weight: 600;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: var(--space-16) 0;
+  }
+  .no-results p {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 900px) {
+    .catalogo-layout { grid-template-columns: 1fr; }
+    .filter-sidebar {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      height: 100%;
+      overflow-y: auto;
+      z-index: 200;
+      border-radius: 0;
+      transition: left 0.3s ease;
+    }
+    .filter-sidebar.open { left: 0; }
+    .mobile-filter-bar { display: flex; }
+  }
+
+  .car-item[hidden] { display: none; }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chip');
+  const priceRange = document.getElementById('filter-price') as HTMLInputElement;
+  const priceLabel = document.getElementById('price-max-label')!;
+  const stockCount = document.getElementById('stock-count')!;
+  const noResults = document.getElementById('no-results')!;
+  const noResultsClear = document.getElementById('no-results-clear')!;
+  const clearBtn = document.getElementById('filter-clear-btn')!;
+  const mobileToggle = document.getElementById('mobile-filter-toggle');
+  const sidebar = document.querySelector('.filter-sidebar') as HTMLElement;
+  const activeCount = document.getElementById('active-filters-count')!;
+  const items = document.querySelectorAll<HTMLElement>('.car-item');
+
+  let activeFilters: Record<string, string[]> = { brand: [], type: [], fuel: [] };
+  let maxPrice = 60000;
+
+  function fmt(n: number) {
+    return new Intl.NumberFormat('es-UY').format(n);
+  }
+
+  function applyFilters() {
+    let visible = 0;
+    items.forEach(item => {
+      const brand = item.dataset.brand!;
+      const type = item.dataset.type!;
+      const fuel = item.dataset.fuel!;
+      const price = parseInt(item.dataset.price!);
+
+      const brandOk = activeFilters.brand.length === 0 || activeFilters.brand.includes(brand);
+      const typeOk = activeFilters.type.length === 0 || activeFilters.type.includes(type);
+      const fuelOk = activeFilters.fuel.length === 0 || activeFilters.fuel.includes(fuel);
+      const priceOk = price <= maxPrice;
+
+      const show = brandOk && typeOk && fuelOk && priceOk;
+      item.hidden = !show;
+      if (show) visible++;
+    });
+
+    stockCount.textContent = `${visible} autos en stock`;
+    noResults.hidden = visible > 0;
+
+    const totalActive = activeFilters.brand.length + activeFilters.type.length + activeFilters.fuel.length + (maxPrice < 60000 ? 1 : 0);
+    if (totalActive > 0) {
+      activeCount.hidden = false;
+      activeCount.textContent = `${totalActive} filtro${totalActive > 1 ? 's' : ''} activo${totalActive > 1 ? 's' : ''}`;
+    } else {
+      activeCount.hidden = true;
+    }
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.filter as keyof typeof activeFilters;
+      const value = chip.dataset.value!;
+      if (activeFilters[filter].includes(value)) {
+        activeFilters[filter] = activeFilters[filter].filter(v => v !== value);
+        chip.classList.remove('active');
+      } else {
+        activeFilters[filter].push(value);
+        chip.classList.add('active');
+      }
+      applyFilters();
+    });
+  });
+
+  priceRange.addEventListener('input', () => {
+    maxPrice = parseInt(priceRange.value);
+    priceLabel.textContent = maxPrice >= 60000 ? 'USD 60.000+' : `USD ${fmt(maxPrice)}`;
+    applyFilters();
+  });
+
+  function clearAll() {
+    activeFilters = { brand: [], type: [], fuel: [] };
+    maxPrice = 60000;
+    priceRange.value = '60000';
+    priceLabel.textContent = 'USD 60.000+';
+    chips.forEach(c => c.classList.remove('active'));
+    applyFilters();
+  }
+
+  clearBtn.addEventListener('click', clearAll);
+  noResultsClear.addEventListener('click', clearAll);
+
+  // Mobile sidebar toggle
+  if (mobileToggle && sidebar) {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:199';
+    document.body.appendChild(overlay);
+
+    mobileToggle.addEventListener('click', () => {
+      sidebar.classList.add('open');
+      overlay.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+    });
+  }
+</script>

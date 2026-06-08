@@ -1,0 +1,309 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contacto"
+  description="Contactate con Automóviles Oyarzabal. Estamos en Paso de los Toros, Tacuarembó. Teléfonos: 4664 2737 / 4634 2707 / 4362 5874."
+>
+  <div class="contacto-page">
+    <div class="contacto-hero">
+      <div class="container">
+        <p class="section-eyebrow">Estamos para ayudarte</p>
+        <h1>Contacto</h1>
+        <p class="contacto-subtitle">Consultanos por el auto que te interesa o visitanos en alguna de nuestras sucursales.</p>
+      </div>
+    </div>
+
+    <div class="container contacto-layout">
+      <!-- Formulario -->
+      <div class="contacto-form-col">
+        <h2>Envianos un mensaje</h2>
+        <form
+          name="contacto"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="contact-form"
+          id="contact-form"
+        >
+          <input type="hidden" name="form-name" value="contacto" />
+          <p style="display:none">
+            <label>No llenar: <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-group">
+            <label for="nombre" class="form-label">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" required class="form-input" placeholder="Tu nombre completo" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="form-label">Email *</label>
+              <input type="email" id="email" name="email" required class="form-input" placeholder="tu@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="telefono" class="form-label">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="099 000 000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="auto" class="form-label">¿Por qué auto consultás?</label>
+            <input type="text" id="auto" name="auto" class="form-input" placeholder="Ej: Toyota Hilux 2022" />
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje" class="form-label">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" required rows="5" class="form-input form-textarea" placeholder="Escribí tu consulta aquí..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">
+            Enviar mensaje
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="form-success" id="form-success" hidden>
+          <div class="success-icon">✓</div>
+          <h3>¡Mensaje enviado!</h3>
+          <p>Nos pondremos en contacto contigo a la brevedad.</p>
+        </div>
+      </div>
+
+      <!-- Info de contacto -->
+      <div class="contacto-info-col">
+        <h2>Nuestras sucursales</h2>
+
+        <div class="sucursal-card">
+          <h3>Paso de los Toros (Casa central)</h3>
+          <p>Ángela B. López 608<br/>Paso de los Toros, Tacuarembó</p>
+          <a href="tel:46642737">4664 2737</a>
+        </div>
+
+        <div class="sucursal-card">
+          <h3>Sucursal 2</h3>
+          <p>Dirección a confirmar con el cliente</p>
+          <a href="tel:46342707">4634 2707</a>
+        </div>
+
+        <div class="sucursal-card">
+          <h3>Sucursal 3</h3>
+          <p>Dirección a confirmar con el cliente</p>
+          <a href="tel:43625874">4362 5874</a>
+        </div>
+
+        <div class="contacto-extra">
+          <div class="contacto-extra-item">
+            <strong>Email</strong>
+            <a href="mailto:automoviles@oyarzabal.com.uy">automoviles@oyarzabal.com.uy</a>
+          </div>
+          <div class="contacto-extra-item">
+            <strong>Instagram</strong>
+            <a href="https://www.instagram.com/oyarzabalautomoviles" target="_blank" rel="noopener noreferrer">
+              @oyarzabalautomoviles
+            </a>
+          </div>
+          <div class="contacto-extra-item">
+            <strong>Horario</strong>
+            <span>Lunes a Viernes: 8:00 – 18:00<br/>Sábados: 9:00 – 13:00</span>
+          </div>
+        </div>
+
+        <a
+          href="https://wa.me/59899000000?text=Hola%2C%20quiero%20consultar%20sobre%20un%20auto"
+          class="btn btn-whatsapp wa-contact-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="contacto-map-full">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3357.9!2d-56.5!3d-32.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAutom%C3%B3viles%20Oyarzabal!5e0!3m2!1ses!2suy!4v1"
+        width="100%"
+        height="380"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa Automóviles Oyarzabal"
+      ></iframe>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .contacto-hero {
+    background: var(--color-bg-dark);
+    padding: var(--space-16) 0 var(--space-12);
+  }
+  .contacto-hero h1 { color: #fff; margin-bottom: var(--space-3); }
+  .contacto-subtitle {
+    font-size: var(--text-lg);
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+  }
+
+  .contacto-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-12);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+    align-items: start;
+  }
+
+  .contacto-form-col h2, .contacto-info-col h2 {
+    margin-bottom: var(--space-6);
+    font-size: var(--text-2xl);
+  }
+
+  /* Formulario */
+  .contact-form { display: flex; flex-direction: column; gap: var(--space-4); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .form-group { display: flex; flex-direction: column; gap: var(--space-2); }
+  .form-label {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+  }
+  .form-input {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text-primary);
+    background: var(--color-bg-white);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+    width: 100%;
+  }
+  .form-input:focus {
+    border-color: var(--color-brand-red);
+    box-shadow: 0 0 0 3px rgba(150,31,44,0.1);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    align-self: flex-start;
+    font-size: var(--text-base);
+    padding: 0.85rem 2rem;
+  }
+
+  .form-success {
+    text-align: center;
+    padding: var(--space-12);
+  }
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin: 0 auto var(--space-4);
+  }
+  .form-success h3 { margin-bottom: var(--space-2); }
+
+  /* Sucursales */
+  .sucursal-card {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+  }
+  .sucursal-card h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+  .sucursal-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2);
+  }
+  .sucursal-card a {
+    font-size: var(--text-sm);
+    color: var(--color-brand-red);
+    font-weight: 600;
+    transition: color var(--transition);
+  }
+  .sucursal-card a:hover { color: var(--color-brand-red-hover); }
+
+  .contacto-extra {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    padding: var(--space-4);
+    background: var(--color-bg-soft);
+    border-radius: var(--radius-md);
+  }
+  .contacto-extra-item {
+    display: flex;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    align-items: flex-start;
+  }
+  .contacto-extra-item strong {
+    min-width: 70px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    letter-spacing: 0.06em;
+  }
+  .contacto-extra-item a { color: var(--color-brand-red); transition: color var(--transition); }
+  .contacto-extra-item a:hover { color: var(--color-brand-red-hover); }
+  .contacto-extra-item span { color: var(--color-text-secondary); line-height: 1.6; }
+
+  .wa-contact-btn { justify-content: center; width: 100%; }
+
+  .contacto-map-full { margin-top: var(--space-4); }
+
+  @media (max-width: 768px) {
+    .contacto-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const successMsg = document.getElementById('form-success');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data as any).toString(),
+      });
+      if (res.ok) {
+        form.hidden = true;
+        if (successMsg) successMsg.hidden = false;
+      }
+    } catch {
+      alert('Hubo un error al enviar el mensaje. Por favor intentá de nuevo.');
+    }
+  });
+</script>

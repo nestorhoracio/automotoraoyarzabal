@@ -1,0 +1,251 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const sucursales = [
+  {
+    nombre: 'Casa Central — Paso de los Toros',
+    direccion: 'Ángela B. López 608, Paso de los Toros, Tacuarembó',
+    telefono: '4664 2737',
+    tel: 'tel:46642737',
+  },
+  {
+    nombre: 'Sucursal 2',
+    direccion: 'Dirección a confirmar',
+    telefono: '4634 2707',
+    tel: 'tel:46342707',
+  },
+  {
+    nombre: 'Sucursal 3',
+    direccion: 'Dirección a confirmar',
+    telefono: '4362 5874',
+    tel: 'tel:43625874',
+  },
+];
+
+const valores = [
+  {
+    title: 'Honestidad',
+    desc: 'Transparencia total en cada venta. Nuestros clientes siempre saben lo que están comprando.',
+  },
+  {
+    title: 'Experiencia',
+    desc: 'Más de 30 años en el mercado automotor uruguayo avalan nuestra trayectoria y conocimiento.',
+  },
+  {
+    title: 'Atención personalizada',
+    desc: 'Cada cliente es único. Te acompañamos en todo el proceso para que tomes la mejor decisión.',
+  },
+  {
+    title: 'Calidad garantizada',
+    desc: 'Seleccionamos y revisamos cada vehículo antes de ofrecerlo, asegurándonos de su buen estado.',
+  },
+];
+---
+
+<Layout
+  title="Nosotros"
+  description="Conocé la historia de Automóviles Oyarzabal. Más de 30 años en Paso de los Toros, Tacuarembó, Uruguay. 3 sucursales, atención personalizada."
+>
+  <div class="nosotros-page">
+    <!-- Hero -->
+    <div class="nosotros-hero">
+      <div class="container">
+        <p class="section-eyebrow">Nuestra historia</p>
+        <h1>Automóviles Oyarzabal</h1>
+        <p class="nosotros-subtitle">
+          Más de 30 años acompañando a los uruguayos en la compra de su auto.
+        </p>
+      </div>
+    </div>
+
+    <!-- Historia -->
+    <section class="section">
+      <div class="container historia-layout">
+        <div class="historia-text">
+          <p class="section-eyebrow">Quiénes somos</p>
+          <h2 class="section-title">Una empresa familiar<br/>con vocación de servicio</h2>
+          <p>
+            Automóviles Oyarzabal nació en Paso de los Toros como un proyecto familiar con un objetivo claro: ofrecer vehículos de calidad a precios justos, con la atención personalizada que merece cada cliente.
+          </p>
+          <p>
+            Con el paso de los años, crecimos para convertirnos en una referencia del mercado automotor en Tacuarembó y el interior del Uruguay. Hoy contamos con tres sucursales y un equipo de profesionales comprometidos con la satisfacción de quienes confían en nosotros.
+          </p>
+          <p>
+            Cada vehículo que ofrecemos pasa por un riguroso proceso de revisión. Creemos que la transparencia y la honestidad son la base de una relación duradera con nuestros clientes.
+          </p>
+        </div>
+        <div class="historia-image">
+          <img
+            src="/nosotros-foto.jpg"
+            alt="Local de Automóviles Oyarzabal"
+            class="historia-img"
+            onerror="this.style.background='var(--color-bg-soft)';this.style.minHeight='320px'"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="section section-alt">
+      <div class="container">
+        <p class="section-eyebrow">Lo que nos define</p>
+        <h2 class="section-title" style="margin-bottom: var(--space-12);">Nuestros valores</h2>
+        <div class="grid-2 valores-grid">
+          {valores.map(v => (
+            <div class="valor-card">
+              <div class="valor-accent"></div>
+              <h3 class="valor-title">{v.title}</h3>
+              <p>{v.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Sucursales -->
+    <section class="section">
+      <div class="container">
+        <p class="section-eyebrow">Dónde encontrarnos</p>
+        <h2 class="section-title" style="margin-bottom: var(--space-12);">Nuestras sucursales</h2>
+        <div class="grid-3 sucursales-grid">
+          {sucursales.map(s => (
+            <div class="sucursal-card-nosotros">
+              <div class="sucursal-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <h3 class="sucursal-nombre">{s.nombre}</h3>
+              <p class="sucursal-direccion">{s.direccion}</p>
+              <a href={s.tel} class="sucursal-tel">{s.telefono}</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="section section-dark nosotros-cta">
+      <div class="container">
+        <h2>¿Listo para encontrar tu próximo auto?</h2>
+        <p>Visitanos en cualquiera de nuestras sucursales o consultanos por WhatsApp.</p>
+        <div class="nosotros-cta-actions">
+          <a href="/catalogo" class="btn btn-primary">Ver catálogo</a>
+          <a
+            href="https://wa.me/59899000000?text=Hola%2C%20quiero%20consultar%20sobre%20un%20auto"
+            class="btn btn-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contactar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .nosotros-hero {
+    background: var(--color-bg-dark);
+    padding: var(--space-16) 0 var(--space-12);
+  }
+  .nosotros-hero h1 { color: #fff; margin-bottom: var(--space-3); }
+  .nosotros-subtitle {
+    font-size: var(--text-xl);
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+  }
+
+  /* Historia */
+  .historia-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+  .historia-text .section-title { margin-bottom: var(--space-6); }
+  .historia-text p { margin-bottom: var(--space-4); }
+  .historia-img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    aspect-ratio: 4/3;
+    background: var(--color-bg-soft);
+  }
+
+  /* Valores */
+  .valor-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    position: relative;
+    overflow: hidden;
+  }
+  .valor-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--color-brand-red);
+  }
+  .valor-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  /* Sucursales */
+  .sucursal-card-nosotros {
+    text-align: center;
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .sucursal-card-nosotros:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .sucursal-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(150,31,44,0.08);
+    color: var(--color-brand-red);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-4);
+  }
+  .sucursal-nombre {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+  .sucursal-direccion {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-3);
+    line-height: 1.6;
+  }
+  .sucursal-tel {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--color-brand-red);
+    transition: color var(--transition);
+  }
+  .sucursal-tel:hover { color: var(--color-brand-red-hover); }
+
+  /* CTA final */
+  .nosotros-cta { text-align: center; }
+  .nosotros-cta h2 { color: #fff; margin-bottom: var(--space-3); }
+  .nosotros-cta p { color: rgba(255,255,255,0.7); margin-bottom: var(--space-8); font-size: var(--text-lg); }
+  .nosotros-cta-actions { display: flex; justify-content: center; gap: var(--space-4); flex-wrap: wrap; }
+
+  @media (max-width: 768px) {
+    .historia-layout { grid-template-columns: 1fr; }
+  }
+</style>
