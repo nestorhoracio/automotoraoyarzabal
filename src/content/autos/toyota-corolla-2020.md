@@ -13,7 +13,7 @@ color: Blanco
 type: Auto
 featured: false
 images:
-  - /autos/placeholder-corolla-1.jpg
+  - /autos/corolla-02.jpg
 description: Toyota Corolla XEi automático con excelente equipamiento. Cuero, climatizador bizona, Toyota Safety Sense. Service al día en concesionario oficial.
 publishedAt: 2024-10-15
 ---

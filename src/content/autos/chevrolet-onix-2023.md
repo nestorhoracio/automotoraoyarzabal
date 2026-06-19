@@ -13,7 +13,7 @@ color: Rojo
 type: Auto
 featured: false
 images:
-  - /autos/placeholder-onix-1.jpg
+  - /autos/onix-01.jpg
 description: Chevrolet Onix LT turbo automático, prácticamente nuevo. Garantía de fábrica vigente. Sistema MyLink con pantalla táctil, sensores de estacionamiento.
 publishedAt: 2024-11-10
 ---

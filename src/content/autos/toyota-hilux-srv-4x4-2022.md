@@ -13,9 +13,7 @@ color: Blanco
 type: Camioneta
 featured: true
 images:
-  - /autos/placeholder-hilux-1.jpg
-  - /autos/placeholder-hilux-2.jpg
-  - /autos/placeholder-hilux-3.jpg
+  - /autos/hilux-01.jpg
 description: Toyota Hilux en excelente estado, un dueño, service al día. Papeles al corriente, disponible para test drive. Equipada con aire acondicionado, vidrios eléctricos, dirección asistida y sistema multimedia. Ideal para trabajo y familia.
 publishedAt: 2024-11-01
 ---

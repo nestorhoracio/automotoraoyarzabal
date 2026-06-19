@@ -13,8 +13,7 @@ color: Negro
 type: Camioneta
 featured: true
 images:
-  - /autos/placeholder-ranger-1.jpg
-  - /autos/placeholder-ranger-2.jpg
+  - /autos/ranger-01.jpg
 description: Ford Ranger XLT automatica con caja doble. Impecable, con service al día. Caja larga, ideal para trabajo pesado. Llantas de aleación, cámara de retroceso.
 publishedAt: 2024-10-20
 ---

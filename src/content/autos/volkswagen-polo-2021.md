@@ -13,8 +13,7 @@ color: Gris Plata
 type: Auto
 featured: true
 images:
-  - /autos/placeholder-polo-1.jpg
-  - /autos/placeholder-polo-2.jpg
+  - /autos/polo-01.jpg
 description: Volkswagen Polo impecable, primer dueño, nunca chocado. Con airbags, ABS, control de estabilidad y conectividad Bluetooth. Consumo eficiente, ideal para ciudad.
 publishedAt: 2024-11-05
 ---

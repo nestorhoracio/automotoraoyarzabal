@@ -13,7 +13,7 @@ color: Azul
 type: SUV
 featured: false
 images:
-  - /autos/placeholder-kicks-1.jpg
+  - /autos/kicks-01.jpg
 description: Nissan Kicks SUV versión tope de gama. Cámara 360°, sensores, pantalla táctil 8", Android Auto y Apple CarPlay. Un solo dueño, impecable.
 publishedAt: 2024-11-08
 ---
