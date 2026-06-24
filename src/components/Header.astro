@@ -68,18 +68,38 @@ const waMsg = encodeURIComponent('Hola, quiero consultar sobre un auto');
     position: sticky;
     top: 0;
     z-index: 100;
-    background: transparent;
+    background: var(--color-bg-dark);
     transition: background var(--transition-slow), box-shadow var(--transition-slow);
   }
 
   .site-header.scrolled {
-    background: var(--color-bg-dark);
-    box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+  }
+
+  .site-header.scrolled .nav-link {
+    color: var(--color-text-primary);
+  }
+  .site-header.scrolled .nav-link:hover {
+    color: var(--color-brand-red);
+  }
+  .site-header.scrolled .hamburger span {
+    background: var(--color-text-primary);
   }
 
   /* Cuando no está sobre hero (páginas internas) */
   .site-header.solid {
-    background: var(--color-bg-dark);
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+  }
+  .site-header.solid .nav-link {
+    color: var(--color-text-primary);
+  }
+  .site-header.solid .nav-link:hover {
+    color: var(--color-brand-red);
+  }
+  .site-header.solid .hamburger span {
+    background: var(--color-text-primary);
   }
 
   .header-inner {
