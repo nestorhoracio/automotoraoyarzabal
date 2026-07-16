@@ -1,43 +1,43 @@
-# Astro Starter Kit: Minimal
+# Automóviles Oyarzabal
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Sitio web para la automotora Automóviles Oyarzabal, en Paso de los Toros, Uruguay. Funciona como catálogo de autos, complementa el Instagram de la empresa (@oyarzabalautomoviles) y convierte visitas hacia WhatsApp.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Construido con [Astro](https://astro.build) (sitio estático), MDX y sitemap. Sin framework de UI.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura del proyecto
 
 ```text
 /
-├── public/
+├── public/                  # Assets estáticos (logo, imágenes)
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── layouts/             # Layout base (SEO, schema.org, WhatsApp float)
+│   ├── components/          # Header, Footer, Hero, CarCard, etc.
+│   ├── pages/                # index, catálogo, nosotros, contacto
+│   ├── content/autos/        # Un .md por auto del catálogo
+│   └── styles/global.css     # Paleta, tipografía y estilos globales
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Instalación y desarrollo
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Requiere Node >=22.12.0.
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Comando | Acción |
+| :--- | :--- |
+| `npm install` | Instala dependencias |
+| `npm run dev` | Servidor de desarrollo en `localhost:4321` |
+| `npm run build` | Build de producción a `./dist/` |
+| `npm run preview` | Preview del build local antes de desplegar |
+| `npm run astro -- --help` | Ayuda del CLI de Astro |
 
-## 🧞 Commands
+## Deploy
 
-All commands are run from the root of the project, from a terminal:
+El sitio se despliega en Netlify (ver `netlify.toml`).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Estado del proyecto
 
-## 👀 Want to learn more?
+Para ver qué está hecho, qué está en curso y los próximos pasos, ver [ROADMAP.md](./ROADMAP.md).
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Más información
+
+[Documentación de Astro](https://docs.astro.build) · [Discord de Astro](https://astro.build/chat)
